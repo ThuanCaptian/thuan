@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Lịch sử và đặc điểm của Java - Thuận Blog</title>
+  <meta content="Khám phá nguồn gốc, hành trình phát triển và các đặc điểm nổi bật giúp Java trở thành một trong những ngôn ngữ lập trình phổ biến nhất thế giới." name="description">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); line-height: 1.7; color: #333; }
+    header { background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(10px); padding: 2.5rem 0; animation: fadeIn 1s ease-in; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    h1 { font-family: 'Poppins', sans-serif; font-size: 2.75rem; font-weight: 700; color: #00b4d8; text-shadow: 2px 2px 10px rgba(0,180,216,0.3); }
+    main { max-width: 900px; margin: 2.5rem auto; padding: 2.5rem; background: #fff; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); animation: slideUp 1s ease-out; }
+    @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .btn-primary { background-color: #00b4d8; border: none; padding: 0.8rem 1.7rem; border-radius: 25px; transition: transform 0.3s, background-color 0.3s; }
+    .btn-primary:hover { background-color: #0096c7; transform: scale(1.05); }
+    footer { background: #1a202c; padding: 1.8rem 0; color: #fff; margin-top: 2.5rem; }
+  </style>
+</head>
+<body>
+  <header class="text-center">
+    <h1>Lịch sử và đặc điểm của Java</h1>
+    <p class="text-white mt-3">Đăng ngày: 08:30 AM, 10/10/2025</p>
+  </header>
+
+  <main>
+    <article>
+      <p class="text-lg">Nếu bạn từng nghe câu nói “Viết một lần, chạy mọi nơi” thì chắc chắn bạn đã chạm tới tinh thần của <strong>Java</strong>. 
+      Không chỉ là một ngôn ngữ lập trình, Java còn là nền tảng mở ra kỷ nguyên ứng dụng đa nền tảng, kết nối máy tính, di động và web trong cùng một hệ sinh thái mạnh mẽ.</p>
+
+      <h3 class="text-xl font-semibold mt-8">1. Nguồn gốc ra đời</h3>
+      <p class="mt-3">Java được khai sinh vào đầu thập niên 1990 bởi <strong>James Gosling</strong> cùng nhóm kỹ sư tại Sun Microsystems. 
+      Ban đầu, họ muốn tạo ra một ngôn ngữ cho thiết bị điện tử thông minh như tivi hay điều khiển từ xa. Dự án có tên là <strong>Green Project</strong> và ngôn ngữ đầu tiên mang tên <strong>Oak</strong> – lấy cảm hứng từ cây sồi bên ngoài văn phòng của Gosling.</p>
+      <p class="mt-3">Khi Internet bùng nổ vào giữa thập niên 90, nhóm nhận ra tiềm năng to lớn của việc mang ứng dụng lên web. 
+      Từ đó, Oak được đổi tên thành <strong>Java</strong> – một cái tên ngắn gọn, dễ nhớ và tượng trưng cho sức sống, năng lượng (từ hạt cà phê Java nổi tiếng của Indonesia). 
+      Năm <strong>1995</strong>, Java chính thức được công bố, đánh dấu bước ngoặt lớn trong lịch sử lập trình hiện đại.</p>
+
+      <h3 class="text-xl font-semibold mt-8">2. Triết lý thiết kế của Java</h3>
+      <p>Ngay từ khi ra đời, Java được xây dựng dựa trên 5 nguyên tắc cốt lõi:</p>
+      <ul class="list-disc pl-6 mt-3 space-y-1">
+        <li><strong>Đơn giản và quen thuộc:</strong> Dễ học với cú pháp tương tự C/C++ nhưng loại bỏ các phần phức tạp như con trỏ hay quản lý bộ nhớ thủ công.</li>
+        <li><strong>Độc lập nền tảng:</strong> Mã biên dịch thành <em>bytecode</em> có thể chạy trên mọi hệ điều hành thông qua <strong>JVM</strong> (Java Virtual Machine).</li>
+        <li><strong>Bảo mật:</strong> Java chạy trong “sandbox” – môi trường cô lập giúp ngăn chặn truy cập trái phép tài nguyên hệ thống.</li>
+        <li><strong>Hướng đối tượng:</strong> Tất cả trong Java đều xoay quanh “đối tượng”, giúp tổ chức và tái sử dụng mã hiệu quả hơn.</li>
+        <li><strong>Đa luồng và mạnh mẽ:</strong> Hỗ trợ lập trình song song (multithreading), giúp ứng dụng Java chạy mượt và ổn định.</li>
+      </ul>
+
+      <h3 class="text-xl font-semibold mt-8">3. Các mốc phát triển quan trọng</h3>
+      <ul class="list-disc pl-6 mt-3 space-y-1">
+        <li><strong>1996:</strong> Phiên bản Java 1.0 ra mắt, hỗ trợ applet chạy trên trình duyệt.</li>
+        <li><strong>2004:</strong> Java 5.0 ra đời, bổ sung generics, annotations, và vòng lặp for-each.</li>
+        <li><strong>2011:</strong> Oracle chính thức tiếp quản Sun Microsystems, tiếp tục phát triển Java.</li>
+        <li><strong>2017 – nay:</strong> Java chuyển sang mô hình phát hành 6 tháng/lần, giúp cập nhật nhanh và hiện đại hơn.</li>
+      </ul>
+
+      <h3 class="text-xl font-semibold mt-8">4. Ứng dụng thực tế của Java</h3>
+      <p class="mt-3">Java hiện diện trong hầu hết mọi lĩnh vực công nghệ:</p>
+      <ul class="list-disc pl-6 mt-3 space-y-1">
+        <li><strong>Phát triển ứng dụng doanh nghiệp:</strong> Các hệ thống lớn như ngân hàng, thương mại điện tử, ERP đều sử dụng Java EE hoặc Spring Framework.</li>
+        <li><strong>Android:</strong> Hàng tỷ thiết bị di động sử dụng Java như nền tảng chính cho ứng dụng Android.</li>
+        <li><strong>Web và Cloud:</strong> Java là nền tảng của nhiều dịch vụ web và điện toán đám mây hiện nay.</li>
+        <li><strong>Khoa học dữ liệu & IoT:</strong> Java có mặt trong các dự án big data, trí tuệ nhân tạo, và các thiết bị thông minh kết nối Internet.</li>
+      </ul>
+
+      <h3 class="text-xl font-semibold mt-8">5. Vì sao Java vẫn phổ biến đến hôm nay?</h3>
+      <p>Không phải ngẫu nhiên mà sau hơn 25 năm, Java vẫn nằm trong top đầu bảng xếp hạng ngôn ngữ lập trình. 
+      Lý do chính là vì Java mang lại sự <strong>ổn định, linh hoạt và khả năng mở rộng</strong> mà ít ngôn ngữ nào sánh được. 
+      Hàng triệu lập trình viên, công ty và tổ chức trên toàn thế giới vẫn đang sử dụng Java như một nền tảng cốt lõi cho hệ thống của họ.</p>
+
+      <p class="mt-4">Tóm lại, Java không chỉ là một ngôn ngữ – nó là một hệ sinh thái bền vững, là “xương sống” của vô số ứng dụng từ quá khứ đến hiện tại. 
+      Nếu bạn đang bắt đầu học lập trình, Java chính là cánh cửa đầu tiên mở ra thế giới logic và tư duy công nghệ thực thụ.</p>
+
+      <div class="mt-8 text-center">
+        <a href="index.html#blog" class="btn btn-primary inline-block">Quay lại Blog</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="text-center">
+    <p>&copy; 2025 Lê Văn Thuận. All Rights Reserved.</p>
+  </footer>
+</body>
+</html>

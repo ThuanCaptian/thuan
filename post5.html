@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Các hàm và sự kiện trong JavaScript - Thuận Blog</title>
+  <meta name="description" content="Hiểu rõ về hàm, cách định nghĩa và xử lý sự kiện trong JavaScript với ví dụ minh họa thực tế.">
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    pre { background: #1e1e1e; color: #dcdcdc; padding: 1rem; border-radius: 10px; overflow-x: auto; }
+    h2, h3 { color: #2563eb; }
+    code { background-color: #f1f5f9; padding: 2px 6px; border-radius: 5px; }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-gray-50 to-blue-100">
+  <header class="bg-black text-white text-center py-6 shadow-lg">
+    <h1 class="text-3xl text-blue-400 font-bold">Các hàm và sự kiện trong JavaScript</h1>
+    <p class="text-gray-300 mt-2">Đăng ngày: 10:20 AM, 10/10/2025</p>
+  </header>
+
+  <main class="max-w-3xl mx-auto bg-white mt-8 p-8 rounded-2xl shadow-lg">
+    <article>
+      <p class="text-lg leading-relaxed">
+        Trong JavaScript, <strong>hàm</strong> (function) là khối mã được thiết kế để thực hiện một nhiệm vụ cụ thể.
+        Còn <strong>sự kiện</strong> (event) là các hành động xảy ra khi người dùng tương tác với trang web,
+        ví dụ như nhấn nút, di chuột, nhập dữ liệu hay tải trang.
+      </p>
+
+      <h2 class="text-2xl font-semibold mt-8 mb-4">1. Hàm trong JavaScript là gì?</h2>
+      <p>
+        Hàm giúp bạn tái sử dụng đoạn mã nhiều lần mà không cần viết lại.  
+        Một hàm có thể nhận vào <strong>tham số</strong> (parameters) và trả về <strong>giá trị</strong> (return value).
+      </p>
+
+      <h3 class="text-xl font-semibold mt-6">Ví dụ 1: Hàm đơn giản</h3>
+      <pre>
+function greet() {
+  console.log("Xin chào bạn đến với Thuận Blog!");
+}
+
+greet(); // Gọi hàm
+      </pre>
+
+      <p class="mt-4">Hàm trên khi được gọi sẽ in ra thông báo “Xin chào bạn đến với Thuận Blog!” trong console.</p>
+
+      <h3 class="text-xl font-semibold mt-6">Ví dụ 2: Hàm có tham số và giá trị trả về</h3>
+      <pre>
+function sum(a, b) {
+  return a + b;
+}
+
+let result = sum(5, 7);
+console.log("Tổng là: " + result);
+      </pre>
+
+      <p class="mt-4">
+        Ở ví dụ này, hàm <code>sum()</code> nhận hai giá trị <code>a</code> và <code>b</code>,
+        thực hiện phép cộng và trả về kết quả. Việc sử dụng <code>return</code>
+        giúp bạn linh hoạt hơn khi cần xử lý dữ liệu sau đó.
+      </p>
+
+      <h2 class="text-2xl font-semibold mt-8 mb-4">2. Các cách khai báo hàm trong JavaScript</h2>
+      <ul class="list-disc pl-6 mt-4 space-y-2">
+        <li><strong>Function Declaration:</strong> Khai báo truyền thống bằng từ khóa <code>function</code>.</li>
+        <li><strong>Function Expression:</strong> Gán hàm vào biến.</li>
+        <li><strong>Arrow Function:</strong> Cú pháp ngắn gọn hơn, thường dùng trong ES6 trở lên.</li>
+      </ul>
+
+      <pre class="mt-4">
+// Cách 1
+function sayHello() { console.log("Xin chào!"); }
+
+// Cách 2
+const sayHi = function() { console.log("Hi!"); };
+
+// Cách 3 (Arrow Function)
+const greetUser = () => console.log("Hello User!");
+      </pre>
+
+      <h2 class="text-2xl font-semibold mt-8 mb-4">3. Hiểu về sự kiện (Event)</h2>
+      <p>
+        Sự kiện là cầu nối giữa người dùng và trang web.  
+        Khi người dùng thực hiện hành động nào đó — như nhấn chuột, nhập dữ liệu hoặc cuộn trang —
+        JavaScript có thể “nghe” và phản ứng lại.
+      </p>
+
+      <ul class="list-disc pl-6 mt-4 space-y-2">
+        <li><strong>onclick:</strong> Kích hoạt khi người dùng nhấp chuột.</li>
+        <li><strong>onmouseover:</strong> Kích hoạt khi di chuột qua phần tử.</li>
+        <li><strong>onchange:</strong> Xảy ra khi giá trị trong ô nhập thay đổi.</li>
+        <li><strong>onload:</strong> Kích hoạt khi trang được tải xong.</li>
+      </ul>
+
+      <h3 class="text-xl font-semibold mt-6">Ví dụ: Gắn sự kiện click</h3>
+      <pre>
+function showMessage() {
+  alert("Chào mừng bạn đến với Blog của Thuận!");
+}
+
+document.getElementById("btn").addEventListener("click", showMessage);
+      </pre>
+
+      <p class="mt-4">
+        Khi người dùng nhấn vào phần tử có <code>id="btn"</code>, hàm <code>showMessage()</code> sẽ được gọi,
+        và hiển thị thông báo lên màn hình.
+      </p>
+
+      <h3 class="text-xl font-semibold mt-6">Ví dụ thực hành HTML + JS:</h3>
+      <pre>
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;body&gt;
+
+&lt;button id="btn"&gt;Nhấn tôi&lt;/button&gt;
+
+&lt;script&gt;
+document.getElementById("btn").addEventListener("click", function() {
+  alert("Bạn vừa nhấn nút!");
+});
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+      </pre>
+
+      <p class="mt-4">
+        Khi người dùng nhấn nút, đoạn JavaScript trong <code>&lt;script&gt;</code> sẽ được thực thi ngay lập tức.
+        Cách viết này rất phổ biến trong các website hiện đại để tạo hiệu ứng, xác nhận hoặc gửi dữ liệu đi.
+      </p>
+
+      <h2 class="text-2xl font-semibold mt-8 mb-4">4. Kết hợp hàm và sự kiện</h2>
+      <p>
+        Bạn có thể kết hợp cả hai để xử lý logic phức tạp hơn — ví dụ như tính toán, thay đổi nội dung HTML hoặc cập nhật dữ liệu.
+      </p>
+
+      <pre class="mt-4">
+&lt;input type="number" id="a" placeholder="Nhập số A"&gt;
+&lt;input type="number" id="b" placeholder="Nhập số B"&gt;
+&lt;button id="calc"&gt;Tính tổng&lt;/button&gt;
+&lt;p id="result"&gt;&lt;/p&gt;
+
+&lt;script&gt;
+function calculate() {
+  let a = Number(document.getElementById("a").value);
+  let b = Number(document.getElementById("b").value);
+  document.getElementById("result").innerText = "Kết quả: " + (a + b);
+}
+
+document.getElementById("calc").addEventListener("click", calculate);
+&lt;/script&gt;
+      </pre>
+
+      <p class="mt-4">
+        Đoạn mã này minh họa cách hàm <code>calculate()</code> được gắn vào sự kiện click.
+        Khi người dùng nhập hai số và nhấn nút, trang web tự động tính tổng và hiển thị kết quả.
+      </p>
+
+      <h2 class="text-2xl font-semibold mt-8 mb-4">5. Tổng kết</h2>
+      <p>
+        Việc hiểu rõ về <strong>hàm</strong> và <strong>sự kiện</strong> là nền tảng để bạn xây dựng các ứng dụng web động.
+        Khi thành thạo hai khái niệm này, bạn có thể:
+      </p>
+
+      <ul class="list-disc pl-6 mt-4 space-y-1">
+        <li>Tối ưu mã bằng cách tách logic thành các hàm nhỏ, dễ quản lý.</li>
+        <li>Tạo trang web phản hồi nhanh, tương tác trực quan.</li>
+        <li>Kết hợp với DOM, AJAX hoặc Fetch API để xử lý dữ liệu động.</li>
+      </ul>
+
+      <p class="mt-6 italic text-gray-600">
+        👉 Hãy thử tạo một form đơn giản và gắn sự kiện vào nút gửi để thực hành ngay hôm nay!
+      </p>
+
+      <a href="index.html#blog" class="inline-block mt-8 px-6 py-3 rounded-full bg-blue-500 text-white hover:bg-blue-600 transition duration-300">
+        Quay lại Blog
+      </a>
+    </article>
+  </main>
+
+  <footer class="bg-gray-900 text-white text-center py-6 mt-10">
+    <p>&copy; 2025 Lê Văn Thuận. All Rights Reserved.</p>
+  </footer>
+</body>
+</html>

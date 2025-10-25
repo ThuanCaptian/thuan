@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xử lý lỗi trong Java - Thuận Blog</title>
+<meta name="description" content="Tìm hiểu cách sử dụng try-catch-finally, throw và exception handling trong Java.">
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-gradient-to-tl from-gray-100 to-blue-100 font-inter">
+<header class="bg-black text-white text-center py-6">
+  <h1 class="text-3xl text-blue-400 font-bold">Xử lý lỗi trong Java</h1>
+  <p>Đăng ngày: 11:30 AM, 10/10/2025</p>
+</header>
+
+<main class="max-w-3xl mx-auto bg-white mt-6 p-6 rounded-xl shadow-lg">
+<article>
+  <p>
+    Trong lập trình, lỗi (error) và ngoại lệ (exception) là điều không thể tránh khỏi.  
+    Một chương trình chuyên nghiệp không chỉ cần hoạt động đúng khi dữ liệu hợp lệ, mà còn phải **ứng xử an toàn khi có lỗi xảy ra**.  
+    Trong Java, việc xử lý lỗi được thực hiện thông qua cơ chế **exception handling** – cụ thể là các khối <code>try</code>, <code>catch</code>, <code>finally</code>, và từ khóa <code>throw</code> hoặc <code>throws</code>.
+  </p>
+
+  <h2 class="text-2xl font-bold mt-6 text-blue-600">1. Ngoại lệ là gì?</h2>
+  <p>
+    Ngoại lệ (Exception) là một sự kiện xảy ra trong quá trình thực thi chương trình, làm gián đoạn luồng xử lý bình thường.  
+    Ví dụ: chia cho 0, truy cập phần tử mảng không tồn tại, đọc file không có, hoặc nhập dữ liệu sai định dạng.
+  </p>
+
+  <p class="mt-3">Java chia ngoại lệ thành ba nhóm chính:</p>
+  <ul class="list-disc pl-6 mt-2">
+    <li><strong>Checked Exception:</strong> bắt buộc phải xử lý, ví dụ: <code>IOException</code>, <code>SQLException</code>.</li>
+    <li><strong>Unchecked Exception:</strong> không bắt buộc xử lý, thường là lỗi logic, ví dụ: <code>NullPointerException</code>, <code>ArithmeticException</code>.</li>
+    <li><strong>Error:</strong> lỗi nghiêm trọng liên quan đến hệ thống, ví dụ: <code>OutOfMemoryError</code>.</li>
+  </ul>
+
+  <h2 class="text-2xl font-bold mt-6 text-blue-600">2. Cấu trúc try-catch-finally</h2>
+  <p>
+    Cấu trúc cơ bản của xử lý ngoại lệ trong Java như sau:
+  </p>
+
+  <pre class="bg-gray-900 text-green-200 p-4 rounded-md mt-4 overflow-x-auto">
+try {
+    // Đoạn mã có thể gây lỗi
+} catch (ExceptionType e) {
+    // Xử lý lỗi tại đây
+} finally {
+    // Luôn được thực thi, dù có lỗi hay không
+}
+  </pre>
+
+  <h3 class="text-xl font-semibold mt-6">Ví dụ minh họa:</h3>
+  <pre class="bg-gray-900 text-green-200 p-4 rounded-md overflow-x-auto">
+try {
+    int a = 5 / 0;
+} catch (ArithmeticException e) {
+    System.out.println("Lỗi chia cho 0!");
+} finally {
+    System.out.println("Hoàn tất xử lý.");
+}
+  </pre>
+  <p class="mt-3">
+    Trong ví dụ trên, chương trình không bị dừng đột ngột khi lỗi chia cho 0 xảy ra.  
+    Thay vào đó, nó in ra thông báo lỗi và vẫn chạy phần <code>finally</code> để thực hiện các tác vụ kết thúc.
+  </p>
+
+  <h2 class="text-2xl font-bold mt-6 text-blue-600">3. Nhiều khối catch</h2>
+  <p>
+    Bạn có thể sử dụng nhiều khối <code>catch</code> để xử lý các loại ngoại lệ khác nhau:
+  </p>
+  <pre class="bg-gray-900 text-green-200 p-4 rounded-md mt-4 overflow-x-auto">
+try {
+    String s = null;
+    System.out.println(s.length());
+} catch (ArithmeticException e) {
+    System.out.println("Lỗi toán học!");
+} catch (NullPointerException e) {
+    System.out.println("Biến chưa được khởi tạo!");
+} catch (Exception e) {
+    System.out.println("Lỗi không xác định!");
+}
+  </pre>
+  <p class="mt-3">
+    Lưu ý: thứ tự các khối <code>catch</code> rất quan trọng.  
+    Các ngoại lệ cụ thể phải được đặt trước ngoại lệ tổng quát <code>Exception</code>.
+  </p>
+
+  <h2 class="text-2xl font-bold mt-6 text-blue-600">4. Từ khóa throw và throws</h2>
+  <ul class="list-disc pl-6 mt-3">
+    <li><strong>throw:</strong> dùng để ném một ngoại lệ cụ thể trong khối lệnh.</li>
+    <li><strong>throws:</strong> khai báo rằng phương thức có thể ném ra ngoại lệ để lớp khác xử lý.</li>
+  </ul>
+
+  <pre class="bg-gray-900 text-green-200 p-4 rounded-md mt-4 overflow-x-auto">
+public static void validateAge(int age) throws Exception {
+    if (age < 18) {
+        throw new Exception("Chưa đủ 18 tuổi!");
+    } else {
+        System.out.println("Đủ điều kiện đăng ký.");
+    }
+}
+
+public static void main(String[] args) {
+    try {
+        validateAge(16);
+    } catch (Exception e) {
+        System.out.println("Lỗi: " + e.getMessage());
+    }
+}
+  </pre>
+  <p class="mt-3">
+    Trong ví dụ trên, phương thức <code>validateAge</code> chủ động ném ra ngoại lệ nếu điều kiện không thỏa mãn, 
+    và phần <code>catch</code> ở hàm <code>main()</code> sẽ đảm nhận xử lý lỗi.
+  </p>
+
+  <h2 class="text-2xl font-bold mt-6 text-blue-600">5. Tạo ngoại lệ tùy chỉnh (Custom Exception)</h2>
+  <p>
+    Ngoài các ngoại lệ có sẵn, bạn có thể tự định nghĩa ngoại lệ riêng để phù hợp với logic nghiệp vụ của ứng dụng:
+  </p>
+  <pre class="bg-gray-900 text-green-200 p-4 rounded-md mt-4 overflow-x-auto">
+class InvalidEmailException extends Exception {
+    public InvalidEmailException(String message) {
+        super(message);
+    }
+}
+
+public class Main {
+    static void checkEmail(String email) throws InvalidEmailException {
+        if (!email.contains("@")) {
+            throw new InvalidEmailException("Địa chỉ email không hợp lệ!");
+        }
+    }
+
+    public static void main(String[] args) {
+        try {
+            checkEmail("thuanblog.com");
+        } catch (InvalidEmailException e) {
+            System.out.println("Lỗi: " + e.getMessage());
+        }
+    }
+}
+  </pre>
+
+  <p class="mt-3">
+    Việc tạo <strong>custom exception</strong> giúp mã của bạn dễ đọc, dễ bảo trì và phản ánh đúng lỗi nghiệp vụ của hệ thống.
+  </p>
+
+  <h2 class="text-2xl font-bold mt-6 text-blue-600">6. Kết luận</h2>
+  <p>
+    Cơ chế xử lý ngoại lệ trong Java giúp chương trình:
+  </p>
+  <ul class="list-disc pl-6 mt-2">
+    <li>Tránh bị dừng đột ngột khi lỗi xảy ra.</li>
+    <li>Dễ kiểm soát và khắc phục lỗi tại đúng vị trí.</li>
+    <li>Cải thiện tính ổn định, bảo mật và trải nghiệm người dùng.</li>
+  </ul>
+  <p class="mt-3">
+    Khi lập trình Java, hãy luôn nhớ bao quanh các thao tác có nguy cơ lỗi bằng <code>try-catch</code>,  
+    đồng thời ghi log hoặc xử lý thích hợp để chương trình của bạn luôn “an toàn trước mọi tình huống”.
+  </p>
+
+  <a href="index.html#blog" class="inline-block mt-6 px-6 py-3 rounded-full bg-blue-500 text-white hover:bg-blue-600 transition">Quay lại Blog</a>
+</article>
+</main>
+
+<footer class="bg-gray-900 text-white text-center py-4 mt-8">
+  &copy; 2025 Lê Văn Thuận. All Rights Reserved.
+</footer>
+</body>
+</html>

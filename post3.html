@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Lập trình hướng đối tượng với Java - Thuận Blog</title>
+  <meta content="Tìm hiểu chi tiết khái niệm lớp, đối tượng, kế thừa, đa hình và trừu tượng trong Java." name="description">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); line-height: 1.7; }
+    header { background: rgba(0,0,0,0.9); color: #fff; text-align:center; padding:2rem 0; animation: fadeIn 1s ease-in; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    h1 { font-family: 'Poppins', sans-serif; font-size:2.5rem; color:#00b4d8; font-weight:700; text-shadow:2px 2px 10px rgba(0,180,216,0.3); }
+    main { max-width:900px; margin:2rem auto; background:#fff; padding:2.5rem; border-radius:15px; box-shadow:0 10px 25px rgba(0,0,0,0.1); animation: slideUp 1s ease-out; }
+    @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    pre { background:#2d2d2d; color:#f8f8f2; padding:1rem; border-radius:8px; overflow-x:auto; font-size:0.95rem; margin-top:1rem; }
+    .btn-primary { background:#00b4d8; color:#fff; padding:0.75rem 1.5rem; border-radius:25px; transition: all 0.3s; display:inline-block; }
+    .btn-primary:hover { background:#0096c7; transform: scale(1.05); }
+    footer { background:#1a202c; color:#fff; text-align:center; padding:1.5rem 0; margin-top:2rem; }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Lập trình hướng đối tượng với Java</h1>
+  <p>Đăng ngày: 09:30 AM, 10/10/2025</p>
+</header>
+<main>
+  <article>
+    <p class="text-lg">Lập trình hướng đối tượng (Object-Oriented Programming – OOP) là nền tảng quan trọng của Java, giúp tổ chức chương trình theo mô hình thực tế thông qua các <strong>đối tượng</strong>. Mỗi đối tượng có <strong>thuộc tính</strong> (dữ liệu) và <strong>phương thức</strong> (hành vi), tạo nên cách tiếp cận tự nhiên, dễ bảo trì và mở rộng.</p>
+
+    <h2 class="text-2xl font-semibold mt-8 text-blue-600">1. Khái niệm lớp (Class) và đối tượng (Object)</h2>
+    <p class="mt-3">- <strong>Lớp (Class)</strong> là khuôn mẫu (template) dùng để mô tả thuộc tính và hành vi của một nhóm đối tượng cùng loại.<br>
+       - <strong>Đối tượng (Object)</strong> là thể hiện cụ thể của một lớp. Mỗi đối tượng có dữ liệu riêng, nhưng cùng tuân theo cấu trúc của lớp.</p>
+
+    <h3 class="text-xl font-semibold mt-6">Ví dụ: lớp và đối tượng trong Java</h3>
+    <pre>
+class Student {
+    String name;
+    int age;
+
+    void display() {
+        System.out.println(name + " - " + age);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Student s1 = new Student(); // Tạo đối tượng s1
+        s1.name = "Thuận";
+        s1.age = 21;
+        s1.display();
+    }
+}
+    </pre>
+    <p class="mt-3">Khi chạy chương trình, kết quả in ra: <code>Thuận - 21</code>.  
+    Biến <code>s1</code> đại diện cho một sinh viên cụ thể có các thuộc tính riêng biệt.</p>
+
+    <h2 class="text-2xl font-semibold mt-8 text-blue-600">2. Đóng gói (Encapsulation)</h2>
+    <p class="mt-3">Đóng gói giúp ẩn chi tiết bên trong đối tượng và chỉ cho phép truy cập thông qua các phương thức công khai.  
+    Điều này giúp bảo mật dữ liệu và ngăn chặn việc thay đổi trực tiếp các thuộc tính.</p>
+    <pre>
+class BankAccount {
+    private double balance;
+
+    public void deposit(double amount) {
+        if (amount > 0) balance += amount;
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        BankAccount acc = new BankAccount();
+        acc.deposit(500);
+        System.out.println("Số dư: " + acc.getBalance());
+    }
+}
+    </pre>
+    <p class="mt-3">Ở đây, thuộc tính <code>balance</code> được ẩn (<code>private</code>), chỉ truy cập được qua phương thức <code>deposit()</code> và <code>getBalance()</code>.</p>
+
+    <h2 class="text-2xl font-semibold mt-8 text-blue-600">3. Kế thừa (Inheritance)</h2>
+    <p class="mt-3">Kế thừa cho phép một lớp con (subclass) thừa hưởng thuộc tính và phương thức từ lớp cha (superclass), giúp tái sử dụng mã và mở rộng chức năng dễ dàng.</p>
+    <pre>
+class Animal {
+    void eat() {
+        System.out.println("Động vật đang ăn...");
+    }
+}
+
+class Dog extends Animal {
+    void bark() {
+        System.out.println("Gâu gâu!");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Dog dog = new Dog();
+        dog.eat();  // Kế thừa từ lớp Animal
+        dog.bark(); // Hành vi riêng của lớp Dog
+    }
+}
+    </pre>
+    <p class="mt-3">Kế thừa giúp tránh lặp mã và xây dựng hệ thống phân cấp hợp lý.</p>
+
+    <h2 class="text-2xl font-semibold mt-8 text-blue-600">4. Đa hình (Polymorphism)</h2>
+    <p class="mt-3">Đa hình cho phép một hành động có thể được thực hiện theo nhiều cách khác nhau. Java hỗ trợ đa hình qua việc ghi đè phương thức (method overriding).</p>
+    <pre>
+class Animal {
+    void makeSound() {
+        System.out.println("Âm thanh của động vật");
+    }
+}
+
+class Cat extends Animal {
+    @Override
+    void makeSound() {
+        System.out.println("Meo meo");
+    }
+}
+
+class Dog extends Animal {
+    @Override
+    void makeSound() {
+        System.out.println("Gâu gâu");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Animal a1 = new Cat();
+        Animal a2 = new Dog();
+        a1.makeSound(); // Meo meo
+        a2.makeSound(); // Gâu gâu
+    }
+}
+    </pre>
+    <p class="mt-3">Cùng một phương thức <code>makeSound()</code> nhưng kết quả khác nhau tùy đối tượng cụ thể – đây chính là đa hình động.</p>
+
+    <h2 class="text-2xl font-semibold mt-8 text-blue-600">5. Trừu tượng hóa (Abstraction)</h2>
+    <p class="mt-3">Trừu tượng hóa giúp ẩn đi chi tiết triển khai và chỉ hiển thị các chức năng chính mà người dùng cần biết. Trong Java, ta có thể sử dụng <code>abstract class</code> hoặc <code>interface</code>.</p>
+    <pre>
+abstract class Vehicle {
+    abstract void move();
+}
+
+class Car extends Vehicle {
+    void move() {
+        System.out.println("Xe hơi đang di chuyển bằng bánh xe");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Vehicle v = new Car();
+        v.move();
+    }
+}
+    </pre>
+    <p class="mt-3">Lớp <code>Vehicle</code> định nghĩa hành động <code>move()</code> mà không cần biết chi tiết, còn lớp con <code>Car</code> sẽ tự triển khai cách thức cụ thể.</p>
+
+    <h2 class="text-2xl font-semibold mt-8 text-blue-600">6. Tổng kết</h2>
+    <p class="mt-3">OOP trong Java là phương pháp tổ chức chương trình hiện đại, giúp mã nguồn dễ đọc, dễ bảo trì và mở rộng. Bốn nguyên lý chính gồm:</p>
+    <ul class="list-disc pl-6 mt-3">
+      <li>Đóng gói (Encapsulation): bảo vệ dữ liệu và che giấu chi tiết.</li>
+      <li>Kế thừa (Inheritance): tái sử dụng và mở rộng chức năng.</li>
+      <li>Đa hình (Polymorphism): một hành vi có nhiều cách thể hiện.</li>
+      <li>Trừu tượng hóa (Abstraction): tập trung vào cái “gì” thay vì “như thế nào”.</li>
+    </ul>
+    <p class="mt-4">Nắm vững 4 nguyên lý này là nền tảng vững chắc để bạn bước sang các khái niệm nâng cao như <strong>interface, design pattern, dependency injection</strong> và lập trình hướng module trong Java hiện đại.</p>
+
+    <div class="mt-8 text-center">
+      <a href="index.html#blog" class="btn-primary">Quay lại Blog</a>
+    </div>
+  </article>
+</main>
+<footer>
+  <p>&copy; 2025 Lê Văn Thuận. All Rights Reserved.</p>
+</footer>
+</body>
+</html>
