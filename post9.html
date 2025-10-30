@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Promises và Async/Await trong JavaScript - Thuận Blog</title>
+<meta name="description" content="Hiểu rõ cách hoạt động và ứng dụng Promises, Async/Await để xử lý bất đồng bộ trong JavaScript.">
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-gray-100 font-inter leading-relaxed">
+<header class="bg-black text-white text-center py-6 shadow-lg">
+  <h1 class="text-3xl text-blue-400 font-bold">Promises và Async/Await trong JavaScript</h1>
+  <p>Đăng ngày: 12:00 PM, 10/10/2025</p>
+</header>
+
+<main class="max-w-3xl mx-auto bg-white mt-6 p-6 rounded-xl shadow-lg">
+<article>
+  <p>
+    Trong JavaScript, xử lý <strong>bất đồng bộ</strong> (asynchronous) là một phần rất quan trọng, đặc biệt khi bạn làm việc với các tác vụ như gọi API, đọc dữ liệu từ file, hoặc chờ phản hồi từ server.  
+    Trước đây, các lập trình viên thường sử dụng <em>callback</em>, nhưng điều này dễ dẫn đến tình trạng <em>callback hell</em> — mã lồng nhau quá nhiều khiến khó đọc và bảo trì.  
+    Chính vì vậy, <strong>Promises</strong> và <strong>Async/Await</strong> ra đời để giúp code trở nên dễ hiểu, rõ ràng và logic hơn.
+  </p>
+
+  <h2 class="text-2xl font-bold mt-6 text-blue-500">1. Giới thiệu về Promise</h2>
+  <p class="mt-3">
+    <code>Promise</code> đại diện cho một giá trị sẽ có trong tương lai. Nó có 3 trạng thái:
+  </p>
+  <ul class="list-disc pl-6 mt-2">
+    <li><strong>Pending</strong>: Đang chờ xử lý.</li>
+    <li><strong>Fulfilled</strong>: Hoàn thành (resolve thành công).</li>
+    <li><strong>Rejected</strong>: Thất bại (gặp lỗi).</li>
+  </ul>
+
+  <h3 class="text-xl font-semibold mt-6">Ví dụ sử dụng Promise:</h3>
+  <pre class="bg-gray-100 p-4 rounded-lg overflow-x-auto text-sm">
+function fetchData() {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      const success = true;
+      if (success) {
+        resolve("Dữ liệu đã tải thành công!");
+      } else {
+        reject("Lỗi: Không thể tải dữ liệu!");
+      }
+    }, 2000);
+  });
+}
+
+fetchData()
+  .then(data => console.log(data))
+  .catch(error => console.error(error))
+  .finally(() => console.log("Kết thúc quá trình."));
+  </pre>
+
+  <p class="mt-4">
+    Ở ví dụ trên, Promise giúp chúng ta xử lý logic bất đồng bộ dễ hơn so với callback thuần túy.
+    Các phương thức <code>.then()</code>, <code>.catch()</code> và <code>.finally()</code> giúp chuỗi thao tác được rõ ràng, dễ đọc.
+  </p>
+
+  <h2 class="text-2xl font-bold mt-6 text-blue-500">2. Async/Await – Viết bất đồng bộ như đồng bộ</h2>
+  <p class="mt-3">
+    <strong>Async/Await</strong> được giới thiệu từ ES2017, giúp bạn viết code bất đồng bộ trông giống như code đồng bộ.
+    Cụ thể:
+  </p>
+  <ul class="list-disc pl-6 mt-2">
+    <li>Từ khóa <code>async</code> được dùng để khai báo một hàm bất đồng bộ.</li>
+    <li>Từ khóa <code>await</code> chỉ được dùng trong hàm async, giúp dừng hàm cho đến khi Promise hoàn thành.</li>
+  </ul>
+
+  <h3 class="text-xl font-semibold mt-6">Ví dụ sử dụng Async/Await:</h3>
+  <pre class="bg-gray-100 p-4 rounded-lg overflow-x-auto text-sm">
+function fetchData() {
+  return new Promise(resolve => {
+    setTimeout(() => resolve("Dữ liệu đã tải xong sau 2 giây!"), 2000);
+  });
+}
+
+async function main() {
+  console.log("Bắt đầu tải dữ liệu...");
+  const result = await fetchData();
+  console.log(result);
+  console.log("Hoàn tất quá trình!");
+}
+
+main();
+  </pre>
+
+  <p class="mt-4">
+    Ở đây, từ khóa <code>await</code> tạm dừng hàm <code>main()</code> cho đến khi <code>fetchData()</code> trả về kết quả.
+    Điều này giúp chúng ta viết code bất đồng bộ mà vẫn dễ đọc như code tuần tự thông thường.
+  </p>
+
+  <h2 class="text-2xl font-bold mt-6 text-blue-500">3. Kết hợp Async/Await và Try-Catch để xử lý lỗi</h2>
+  <p class="mt-3">
+    Khi làm việc với <code>await</code>, bạn có thể kết hợp với <code>try...catch</code> để xử lý lỗi một cách gọn gàng:
+  </p>
+
+  <pre class="bg-gray-100 p-4 rounded-lg overflow-x-auto text-sm">
+function fetchUserData() {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => reject("Không thể kết nối tới server!"), 1500);
+  });
+}
+
+async function getUser() {
+  try {
+    const user = await fetchUserData();
+    console.log(user);
+  } catch (error) {
+    console.error("Đã xảy ra lỗi:", error);
+  } finally {
+    console.log("Thao tác kết thúc.");
+  }
+}
+
+getUser();
+  </pre>
+
+  <p class="mt-4">
+    Việc kết hợp <code>try...catch</code> với <code>async/await</code> giúp bạn kiểm soát toàn bộ luồng xử lý — 
+    từ việc gọi dữ liệu, bắt lỗi, cho đến việc dọn dẹp tài nguyên trong <code>finally</code>.
+  </p>
+
+  <h2 class="text-2xl font-bold mt-6 text-blue-500">4. Khi nào nên dùng Promise, khi nào nên dùng Async/Await?</h2>
+  <ul class="list-disc pl-6 mt-3">
+    <li>Dùng <strong>Promise</strong> khi cần xử lý nhiều tác vụ song song (ví dụ: <code>Promise.all()</code>).</li>
+    <li>Dùng <strong>Async/Await</strong> khi muốn mã dễ đọc, tuần tự, gần giống như cách người thật suy nghĩ.</li>
+  </ul>
+
+  <p class="mt-4">
+    Trong thực tế, hai kỹ thuật này thường được kết hợp. Bạn có thể gọi nhiều Promise trong cùng một hàm async, 
+    hoặc gói một chuỗi Promise trong async function để code ngắn gọn hơn.
+  </p>
+
+  <div class="mt-8 p-4 bg-blue-50 border-l-4 border-blue-400 rounded">
+    <strong>Mẹo nhỏ:</strong> Khi sử dụng <code>await</code> trong vòng lặp <code>for</code>, hãy cẩn thận — vì mỗi lần lặp sẽ chờ Promise trước hoàn tất.  
+    Nếu bạn muốn chạy song song, hãy dùng <code>Promise.all()</code>.
+  </div>
+
+  <a href="index.html#blog" class="inline-block mt-8 px-6 py-3 rounded-full bg-blue-500 hover:bg-blue-600 transition text-white font-semibold">← Quay lại Blog</a>
+</article>
+</main>
+
+<footer class="bg-gray-900 text-white text-center py-4 mt-8">
+  &copy; 2025 Lê Văn Thuận. All Rights Reserved.
+</footer>
+</body>
+</html>

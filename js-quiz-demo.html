@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>JS Quiz App</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f4f4f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .quiz-container {
+    background: #fff;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    width: 400px;
+    text-align: center;
+  }
+
+  h2 {
+    margin-bottom: 20px;
+    color: #333;
+  }
+
+  #quiz p {
+    font-size: 18px;
+    margin-bottom: 15px;
+  }
+
+  .option-btn {
+    display: block;
+    width: 100%;
+    margin: 8px 0;
+    padding: 10px;
+    border: 2px solid #3498db;
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.2s ease;
+  }
+
+  .option-btn:hover {
+    background: #3498db;
+    color: #fff;
+  }
+
+  .option-btn.correct {
+    background: #2ecc71;
+    border-color: #27ae60;
+    color: #fff;
+  }
+
+  .option-btn.wrong {
+    background: #e74c3c;
+    border-color: #c0392b;
+    color: #fff;
+  }
+
+  #nextBtn {
+    display: none;
+    margin-top: 15px;
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    background: #3498db;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  #nextBtn:hover {
+    background: #2980b9;
+  }
+
+  #score {
+    font-size: 20px;
+    margin-top: 20px;
+    font-weight: bold;
+    color: #333;
+  }
+</style>
+</head>
+<body>
+<div class="quiz-container">
+  <h2>JS Quiz App</h2>
+  <div id="quiz"></div>
+  <button id="nextBtn" onclick="nextQuestion()">Tiếp</button>
+  <p id="score"></p>
+</div>
+
+<script>
+const questions = [
+  {q:"2 + 2 = ?", a:["3","4","5"], correct:1},
+  {q:"Thủ đô Việt Nam?", a:["Hà Nội","Hồ Chí Minh","Đà Nẵng"], correct:0},
+  {q:"Màu của bầu trời trong xanh?", a:["Xanh","Đỏ","Vàng"], correct:0},
+  {q:"5 x 3 = ?", a:["15","10","20"], correct:0}
+];
+
+let current = 0;
+let score = 0;
+
+const quizDiv = document.getElementById('quiz');
+const nextBtn = document.getElementById('nextBtn');
+const scoreDiv = document.getElementById('score');
+
+function showQuestion() {
+  nextBtn.style.display = 'none';
+  quizDiv.innerHTML = `<p>${questions[current].q}</p>` + 
+    questions[current].a.map((opt, i) => `<button class="option-btn" onclick="selectAnswer(this, ${i})">${opt}</button>`).join('');
+}
+
+function selectAnswer(btn, idx) {
+  const correctIdx = questions[current].correct;
+  const buttons = document.querySelectorAll('.option-btn');
+
+  buttons.forEach(b => b.disabled = true); // disable all buttons
+
+  if(idx === correctIdx) {
+    btn.classList.add('correct');
+    score++;
+  } else {
+    btn.classList.add('wrong');
+    buttons[correctIdx].classList.add('correct'); // highlight correct
+  }
+
+  nextBtn.style.display = 'inline-block';
+}
+
+function nextQuestion() {
+  current++;
+  if(current < questions.length) {
+    showQuestion();
+  } else {
+    quizDiv.innerHTML = '';
+    nextBtn.style.display = 'none';
+    scoreDiv.textContent = `Bạn đã trả lời đúng ${score} / ${questions.length} câu`;
+  }
+}
+
+// Bắt đầu quiz
+showQuestion();
+</script>
+</body>
+</html>

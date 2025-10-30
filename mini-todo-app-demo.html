@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>JS Quiz App</title>
+<style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #6a11cb, #2575fc);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    color: #333;
+  }
+  .quiz-container {
+    background: #fff;
+    padding: 30px 25px;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    width: 420px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  h2 {
+    margin-bottom: 20px;
+    color: #333;
+  }
+  .question {
+    font-size: 20px;
+    margin-bottom: 20px;
+    min-height: 50px;
+    transition: opacity 0.3s;
+  }
+  .options button {
+    display: block;
+    width: 100%;
+    margin: 8px 0;
+    padding: 12px;
+    font-size: 16px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #e0e0e0;
+    transition: all 0.3s ease;
+  }
+  .options button:hover:not(:disabled) {
+    background: #4CAF50;
+    color: #fff;
+    transform: scale(1.05);
+  }
+  .options button.correct {
+    background: #4CAF50;
+    color: #fff;
+  }
+  .options button.wrong {
+    background: #f44336;
+    color: #fff;
+  }
+  .score {
+    font-size: 20px;
+    margin-top: 20px;
+    color: #4CAF50;
+  }
+  .btn-next {
+    margin-top: 15px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(to right, #ff416c, #ff4b2b);
+    color: #fff;
+    transition: all 0.3s ease;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .btn-next.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+</style>
+</head>
+<body>
+<div class="quiz-container">
+  <h2>JS Quiz App</h2>
+  <div class="question" id="question"></div>
+  <div class="options" id="options"></div>
+  <button class="btn-next" id="nextBtn" onclick="nextQuestion()">Tiếp</button>
+  <div class="score" id="score"></div>
+</div>
+
+<script>
+const questions = [
+  {q:"2 + 2 = ?", a:["3","4","5"], correct:1},
+  {q:"Thủ đô của Việt Nam là ?", a:["Hà Nội","Hồ Chí Minh","Đà Nẵng"], correct:0},
+  {q:"Màu chủ đạo của bầu trời?", a:["Xanh","Đỏ","Vàng"], correct:0},
+  {q:"JavaScript là ngôn ngữ gì?", a:["Frontend","Backend","Cả hai"], correct:2}
+];
+
+let current = 0;
+let score = 0;
+
+function showQuestion() {
+  const q = questions[current];
+  const questionDiv = document.getElementById('question');
+  const optionsDiv = document.getElementById('options');
+  questionDiv.style.opacity = 0;
+  optionsDiv.innerHTML = '';
+  document.getElementById('nextBtn').classList.remove('show');
+
+  setTimeout(() => {
+    questionDiv.textContent = q.q;
+    questionDiv.style.opacity = 1;
+    q.a.forEach((option, i) => {
+      const btn = document.createElement('button');
+      btn.textContent = option;
+      btn.onclick = () => selectAnswer(btn, i);
+      optionsDiv.appendChild(btn);
+    });
+  }, 300);
+}
+
+function selectAnswer(btn, i) {
+  const correctIndex = questions[current].correct;
+  const btns = document.querySelectorAll('.options button');
+
+  btns.forEach(b => b.disabled = true);
+
+  if(i === correctIndex) {
+    btn.classList.add('correct');
+    score++;
+  } else {
+    btn.classList.add('wrong');
+    btns[correctIndex].classList.add('correct');
+  }
+
+  document.getElementById('nextBtn').classList.add('show');
+}
+
+function nextQuestion() {
+  current++;
+  if(current < questions.length) {
+    showQuestion();
+  } else {
+    document.getElementById('question').textContent = "Quiz hoàn tất!";
+    document.getElementById('options').innerHTML = '';
+    document.getElementById('score').textContent = `Điểm của bạn: ${score}/${questions.length}`;
+    document.getElementById('nextBtn').style.display = 'none';
+  }
+}
+
+showQuestion();
+</script>
+</body>
+</html>

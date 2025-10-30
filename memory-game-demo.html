@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Memory Game</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f0f2f5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 40px 20px;
+  }
+
+  h2 {
+    color: #333;
+    margin-bottom: 30px;
+  }
+
+  #game {
+    display: grid;
+    grid-template-columns: repeat(4, 100px);
+    gap: 15px;
+    justify-content: center;
+  }
+
+  .card {
+    width: 100px;
+    height: 100px;
+    perspective: 600px;
+    cursor: pointer;
+  }
+
+  .inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.5s;
+    transform-style: preserve-3d;
+  }
+
+  .flipped .inner {
+    transform: rotateY(180deg);
+  }
+
+  .front, .back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 32px;
+    backface-visibility: hidden;
+  }
+
+  .front {
+    background: #3498db;
+    color: #fff;
+  }
+
+  .back {
+    background: #ecf0f1;
+    color: #333;
+    transform: rotateY(180deg);
+  }
+
+  .card.matched .inner {
+    transform: rotateY(180deg);
+    box-shadow: 0 0 15px #2ecc71;
+  }
+
+  #restartBtn {
+    margin-top: 30px;
+    padding: 10px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    background: #3498db;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  #restartBtn:hover {
+    background: #2980b9;
+  }
+</style>
+</head>
+<body>
+<h2>Memory Game</h2>
+<div id="game"></div>
+<button id="restartBtn" onclick="startGame()">Chơi lại</button>
+
+<script>
+let cardsArray = ['A','A','B','B','C','C','D','D'];
+let flipped = [], matched = [];
+const game = document.getElementById('game');
+
+function startGame() {
+  flipped = [];
+  matched = [];
+  game.innerHTML = '';
+  let cards = [...cardsArray];
+  cards.sort(() => Math.random() - 0.5);
+
+  cards.forEach(c => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `<div class="inner">
+                        <div class="front"></div>
+                        <div class="back">${c}</div>
+                      </div>`;
+    card.onclick = () => flipCard(card);
+    game.appendChild(card);
+  });
+}
+
+function flipCard(card) {
+  if(flipped.length < 2 && !flipped.includes(card) && !matched.includes(card)) {
+    card.classList.add('flipped');
+    flipped.push(card);
+
+    if(flipped.length === 2) {
+      setTimeout(checkMatch, 600);
+    }
+  }
+}
+
+function checkMatch() {
+  const [card1, card2] = flipped;
+  const val1 = card1.querySelector('.back').textContent;
+  const val2 = card2.querySelector('.back').textContent;
+
+  if(val1 === val2) {
+    card1.classList.add('matched');
+    card2.classList.add('matched');
+    matched.push(card1, card2);
+  } else {
+    card1.classList.remove('flipped');
+    card2.classList.remove('flipped');
+  }
+  flipped = [];
+  if(matched.length === cardsArray.length) {
+    setTimeout(() => alert('Chúc mừng! Bạn đã hoàn thành trò chơi.'), 300);
+  }
+}
+
+// Bắt đầu lần đầu
+startGame();
+</script>
+</body>
+</html>

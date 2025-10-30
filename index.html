@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Thuận - Blog & Portfolio</title>
+  <meta content="Trang blog và portfolio cá nhân của Lê Văn Thuận" name="description">
+  <meta content="blog, portfolio, java, javascript, developer" name="keywords">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <link href="assets/css/main.css" rel="stylesheet">
+  <style>
+    /* Định dạng chung cho blog */
+    .blog-section {
+      background: #f5f7fa;
+      padding: 4rem 0;
+    }
+    .blog-item {
+      height: 320px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.5rem;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .blog-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    }
+    .blog-item h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      color: #333;
+    }
+    .blog-item p {
+      font-size: 0.9rem;
+      color: #666;
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+    .read-more {
+      display: inline-block;
+      width: 100%;
+      padding: 0.75rem;
+      text-align: center;
+      background-color: #007bff;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: background-color 0.3s ease;
+    }
+    .read-more:hover {
+      background-color: #0056b3;
+    }
+    /* Định dạng cho blog post section */
+    .blog-post-section {
+      background: #f5f7fa;
+      padding: 5rem 0;
+    }
+    .blog-post-content {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+      padding: 2.5rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .blog-post-content h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #222;
+      margin-bottom: 1.5rem;
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.3;
+    }
+    .blog-post-content h2 {
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: #333;
+      margin-top: 2.5rem;
+      margin-bottom: 1rem;
+      font-family: 'Poppins', sans-serif;
+      position: relative;
+      padding-bottom: 0.5rem;
+    }
+    .blog-post-content h2::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 50px;
+      height: 3px;
+      background-color: #007bff;
+    }
+    .blog-post-content p {
+      font-size: 1.1rem;
+      color: #555;
+      line-height: 1.8;
+      margin-bottom: 1.25rem;
+      font-family: 'Roboto', sans-serif;
+    }
+    .blog-post-content code {
+      background: #f1f3f5;
+      padding: 0.3rem 0.5rem;
+      border-radius: 4px;
+      font-family: 'Courier New', Courier, monospace;
+      color: #d63384;
+      font-size: 0.95rem;
+    }
+    .blog-post-content pre {
+      background: #1a1a1a;
+      color: #f8f8f2;
+      padding: 1.5rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-bottom: 1.75rem;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      position: relative;
+    }
+    .blog-post-content pre::before {
+      content: 'Code';
+      position: absolute;
+      top: 0;
+      left: 0;
+      background: #007bff;
+      color: #fff;
+      padding: 0.25rem 0.75rem;
+      border-radius: 8px 0 8px 0;
+      font-size: 0.8rem;
+    }
+    .blog-post-content pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+    }
+    .back-to-blog {
+      display: inline-block;
+      padding: 0.85rem 2rem;
+      background-color: #007bff;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 500;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+      margin-top: 2rem;
+      font-family: 'Poppins', sans-serif;
+    }
+    .back-to-blog:hover {
+      background-color: #0056b3;
+      transform: translateY(-2px);
+    }
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .blog-post-section {
+        padding: 3rem 0;
+      }
+      .blog-post-content {
+        padding: 1.5rem;
+      }
+      .blog-post-content h1 {
+        font-size: 2rem;
+      }
+      .blog-post-content h2 {
+        font-size: 1.5rem;
+      }
+      .blog-post-content p {
+        font-size: 1rem;
+      }
+    }
+    @media (max-width: 640px) {
+      .blog-item {
+        height: 280px;
+      }
+      .swiper-slide {
+        width: 90% !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="index-page">
+
+  <header id="header" class="header d-flex flex-column justify-content-center">
+    <i class="header-toggle d-xl-none bi bi-list"></i>
+    <nav id="navmenu" class="navmenu">
+      <ul>
+        <li><a href="#hero" class="active"><i class="bi bi-house navicon"></i><span>Home</span></a></li>
+        <li><a href="#about"><i class="bi bi-person navicon"></i><span>About</span></a></li>
+        <li><a href="#blog"><i class="bi bi-journal-text navicon"></i><span>Blog</span></a></li>
+        <li><a href="#portfolio"><i class="bi bi-images navicon"></i><span>Portfolio</span></a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="main">
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero section light-background">
+      <img src="assets/img/hero_bg.jpg" alt="">
+      <div class="container" data-aos="zoom-out">
+        <div class="row justify-content-center">
+          <div class="col-lg-9">
+            <h2>Lê Văn Thuận</h2>
+            <p>I'm <span class="typed" data-typed-items="Developer, Blogger, Freelancer">Developer</span><span class="typed-cursor typed-cursor--blink" aria-hidden="true"></span></p>
+            <div class="social-links">
+              <a href="https://twitter.com/thuanlv"><i class="bi bi-twitter-x"></i></a>
+              <a href="https://facebook.com/thuanlv"><i class="bi bi-facebook"></i></a>
+              <a href="https://instagram.com/thuanlv"><i class="bi bi-instagram"></i></a>
+              <a href="https://linkedin.com/in/thuanlv"><i class="bi bi-linkedin"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section><!-- /Hero Section -->
+
+    <!-- About Section -->
+    <section id="about" class="about section">
+      <div class="container section-title" data-aos="fade-up">
+        <h2>About</h2>
+        <p>Giới thiệu về tôi và hành trình lập trình.</p>
+      </div>
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row gy-4 justify-content-center">
+          <div class="col-lg-4">
+            <img src="assets/img/hero_bg.jpg" class="img-fluid" alt="">
+          </div>
+          <div class="col-lg-8 content">
+            <h2>Developer & Blogger</h2>
+            <p class="fst-italic py-3">
+              "Học không ngừng để sáng tạo không giới hạn."
+            </p>
+            <div class="row">
+              <div class="col-lg-6">
+                <ul>
+                  <li><i class="bi bi-chevron-right"></i> <strong>Birthday:</strong> <span>24 May 2004</span></li>
+                  <li><i class="bi bi-chevron-right"></i> <strong>Website:</strong> <span>https://thuanlv.dev</span></li>
+                  <li><i class="bi bi-chevron-right"></i> <strong>Phone:</strong> <span>0915 135 970</span></li>
+                  <li><i class="bi bi-chevron-right"></i> <strong>City:</strong> <span>Thu Duc, Ho Chi Minh, Vietnam</span></li>
+                </ul>
+              </div>
+              <div class="col-lg-6">
+                <ul>
+                  <li><i class="bi bi-chevron-right"></i> <strong>Age:</strong> <span>21</span></li>
+                  <li><i class="bi bi-chevron-right"></i> <strong>Degree:</strong> <span>Bachelor in IT</span></li>
+                  <li><i class="bi bi-chevron-right"></i> <strong>Email:</strong> <span>g2thuan@example.com</span></li>
+                  <li><i class="bi bi-chevron-right"></i> <strong>Freelance:</strong> <span>SEO ANALYSIS</span></li>
+                </ul>
+              </div>
+            </div>
+            <p class="py-3">
+              Tôi là một developer trẻ tuổi với niềm đam mê lập trình bằng Java và JavaScript. Tôi luôn mong muốn tạo ra những ứng dụng web tối ưu, bảo mật và thân thiện với người dùng.
+Bên cạnh đó, tôi cũng là một SEO Web Developer, chuyên tối ưu hóa website để nâng cao thứ hạng tìm kiếm trên Google và tăng khả năng tiếp cận người dùng.
+
+Tôi thường xuyên chia sẻ kiến thức lập trình và kinh nghiệm SEO qua blog cá nhân, với mục tiêu giúp cộng đồng lập trình viên Việt Nam phát triển và tiếp cận công nghệ hiệu quả hơn.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section><!-- /About Section -->
+<!-- Certificates -->
+<section class="section bg-light" id="certificates">
+  <div class="container text-center">
+    <p class="section-subtitle">Thành tựu học tập</p>
+    <h6 class="section-title mb-6">Chứng chỉ</h6>
+
+    <div class="row justify-content-center">
+
+      <!-- Certificate 1 -->
+<!-- Certificates Section -->
+<section class="section bg-light" id="certificates">
+  <div class="container text-center">
+    <p class="section-subtitle">Thành tựu học tập</p>
+    <h6 class="section-title mb-6">Chứng chỉ</h6>
+
+    <div class="row justify-content-center">
+
+      <!-- Certificate 1 -->
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm border-0 h-100">
+          <div class="ratio ratio-4x3">
+            <iframe src="assets/img/certificates/js1.pdf" 
+                    class="card-pdf" 
+                    title="JavaScript Essentials 1 Certificate"
+                    frameborder="0"></iframe>
+          </div>
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">JavaScript Essentials 1</h5>
+            <p class="card-text flex-grow-1">
+              Khóa học nền tảng về JavaScript — Cisco Networking Academy
+            </p>
+            <a href="chung_chi/JavaScript_Essentials_1_certificate_g2thuan-gmail-com_eab606d3-5159-4352-acc5-971a136c689a.pdf"
+               class="btn btn-primary mt-auto" target="_blank">
+               📄 Xem & Tải chứng chỉ
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Certificate 2 -->
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm border-0 h-100">
+          <div class="ratio ratio-4x3">
+            <iframe src="assets/img/certificates/js2.pdf" 
+                    class="card-pdf" 
+                    title="JavaScript Essentials 2 Certificate"
+                    frameborder="0"></iframe>
+          </div>
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">JavaScript Essentials 2</h5>
+            <p class="card-text flex-grow-1">
+              Khóa học nâng cao về JavaScript — Cisco Networking Academy
+            </p>
+            <a href="chung_chi/JavaScript_Essentials_2_certificate_g2thuan-gmail-com_ba8d27dd-6bc4-41b2-8916-a14ea280fde1.pdf"
+               class="btn btn-primary mt-auto" target="_blank">
+               📄 Xem & Tải chứng chỉ
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Certificate 3 -->
+      <div class="col-md-4 mb-4">
+        <div class="card shadow-sm border-0 h-100">
+          <div class="ratio ratio-4x3">
+            <iframe src="assets/img/certificates/networking.pdf" 
+                    class="card-pdf" 
+                    title="Networking Basics Certificate"
+                    frameborder="0"></iframe>
+          </div>
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">Networking Basics</h5>
+            <p class="card-text flex-grow-1">
+              Kiến thức cơ bản về mạng máy tính — Cisco Networking Academy
+            </p>
+            <a href="chung_chi/Networking_Basics_certificate_g2thuan-gmail-com_87d3e2f0-8329-44c8-8b38-82505bd640b3.pdf"
+               class="btn btn-primary mt-auto" target="_blank">
+               📄 Xem & Tải chứng chỉ
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+    <!-- Blog Section -->
+    <section id="blog" class="blog section">
+      <div class="container section-title text-center" data-aos="fade-up">
+        <h2 class="text-3xl font-bold">Blog</h2>
+        <p class="mt-2 text-gray-600">Các bài viết về Java, JavaScript và lập trình mạng.</p>
+      </div>
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="swiper blog-swiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <div class="blog-item h-full flex flex-col justify-between p-4 bg-white rounded-lg shadow-md">
+                <div>
+                  <h3 class="text-xl font-semibold mb-2">Giới thiệu Java cơ bản</h3>
+                  <p class="text-gray-600 text-sm">Học các khái niệm cơ bản về lập trình Java.</p>
+                </div>
+                <a href="post1.html" class="read-more mt-4 inline-block text-center w-full py-2 bg-blue-500 text-white rounded hover:bg-blue-600">Đọc thêm</a>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="blog-item h-full flex flex-col justify-between p-4 bg-white rounded-lg shadow-md">
+                <div>
+                  <h3 class="text-xl font-semibold mb-2">Các cấu trúc điều khiển trong Java</h3>
+                  <p class="text-gray-600 text-sm">Tìm hiểu if-else, switch, và vòng lặp trong Java.</p>
+                </div>
+                <a href="post2.html" class="read-more mt-4 inline-block text-center w-full py-2 bg-blue-500 text-white rounded hover:bg-blue-600">Đọc thêm</a>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="blog-item h-full flex flex-col justify-between p-4 bg-white rounded-lg shadow-md">
+                <div>
+                  <h3 class="text-xl font-semibold mb-2">Lập trình hướng đối tượng với Java</h3>
+                  <p class="text-gray-600 text-sm">Khái niệm lớp, đối tượng, và kế thừa trong Java.</p>
+                </div>
+                <a href="post3.html" class="read-more mt-4 inline-block text-center w-full py-2 bg-blue-500 text-white rounded hover:bg-blue-600">Đọc thêm</a>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="blog-item h-full flex flex-col justify-between p-4 bg-white rounded-lg shadow-md">
+                <div>
+                  <h3 class="text-xl font-semibold mb-2">Giới thiệu JavaScript cơ bản</h3>
+                  <p class="text-gray-600 text-sm">Các khái niệm cơ bản về lập trình JavaScript.</p>
+                </div>
+                <a href="post4.html" class="read-more mt-4 inline-block text-center w-full py-2 bg-blue-500 text-white rounded hover:bg-blue-600">Đọc thêm</a>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="blog-item h-full flex flex-col justify-between p-4 bg-white rounded-lg shadow-md">
+                <div>
+                  <h3 class="text-xl font-semibold mb-2">Các hàm và sự kiện trong JavaScript</h3>
+                  <p class="text-gray-600 text-sm">Sử dụng hàm và xử lý sự kiện trong JavaScript.</p>
+                </div>
+                <a href="post5.html" class="read-more mt-4 inline-block text-center w-full py-2 bg-blue-500 text-white rounded hover:bg-blue-600">Đọc thêm</a>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="blog-item h-full flex flex-col justify-between p-4 bg-white rounded-lg shadow-md">
+                <div>
+                  <h3 class="text-xl font-semibold mb-2">Làm việc với DOM trong JavaScript</h3>
+                  <p class="text-gray-600 text-sm">Thao tác với DOM để tạo giao diện động.</p>
+                </div>
+                <a href="post6.html" class="read-more mt-4 inline-block text-center w-full py-2 bg-blue-500 text-white rounded hover:bg-blue-600">Đọc thêm</a>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="blog-item h-full flex flex-col justify-between p-4 bg-white rounded-lg shadow-md">
+                <div>
+                  <h3 class="text-xl font-semibold mb-2">So sánh Java và JavaScript</h3>
+                  <p class="text-gray-600 text-sm">Điểm giống và khác nhau giữa hai ngôn ngữ.</p>
+                </div>
+                <a href="post7.html" class="read-more mt-4 inline-block text-center w-full py-2 bg-blue-500 text-white rounded hover:bg-blue-600">Đọc thêm</a>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="blog-item h-full flex flex-col justify-between p-4 bg-white rounded-lg shadow-md">
+                <div>
+                  <h3 class="text-xl font-semibold mb-2">Xử lý lỗi trong Java</h3>
+                  <p class="text-gray-600 text-sm">Cách sử dụng try-catch trong lập trình Java.</p>
+                </div>
+                <a href="post8.html" class="read-more mt-4 inline-block text-center w-full py-2 bg-blue-500 text-white rounded hover:bg-blue-600">Đọc thêm</a>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="blog-item h-full flex flex-col justify-between p-4 bg-white rounded-lg shadow-md">
+                <div>
+                  <h3 class="text-xl font-semibold mb-2">Promises và Async/Await trong JavaScript</h3>
+                  <p class="text-gray-600 text-sm">Quản lý bất đồng bộ với Promises và Async/Await.</p>
+                </div>
+                <a href="post9.html" class="read-more mt-4 inline-block text-center w-full py-2 bg-blue-500 text-white rounded hover:bg-blue-600">Đọc thêm</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Blog Post Section -->
+      <section id="blog-post" class="blog-post-section">
+        <div class="container" data-aos="fade-up">
+          <div class="blog-post-content">
+            <h1>Giới thiệu về lập trình mạng</h1>
+            <p>Lập trình mạng là một lĩnh vực quan trọng trong phát triển phần mềm, cho phép các ứng dụng giao tiếp với nhau qua mạng, chẳng hạn như Internet hoặc mạng nội bộ. Trong bài viết này, chúng ta sẽ khám phá các khái niệm cơ bản về lập trình mạng, tập trung vào hai công cụ phổ biến: <code>Socket</code> trong Java và <code>WebSocket</code> trong JavaScript.</p>
+
+            <h2>1. Lập trình mạng với Socket trong Java</h2>
+            <p>Trong Java, lập trình mạng thường được thực hiện thông qua các lớp trong gói <code>java.net</code>, chẳng hạn như <code>Socket</code> và <code>ServerSocket</code>. Socket cho phép thiết lập kết nối giữa client và server để trao đổi dữ liệu.</p>
+            <p>Ví dụ, dưới đây là một đoạn mã đơn giản để tạo một server socket trong Java:</p>
+            <pre><code>
+import java.net.*;
+import java.io.*;
+
+public class SimpleServer {
+    public static void main(String[] args) throws IOException {
+        ServerSocket serverSocket = new ServerSocket(8080);
+        System.out.println("Server đang chờ kết nối...");
+        
+        Socket clientSocket = serverSocket.accept();
+        PrintWriter out = new PrintWriter(clientSocket.getOutputStream(), true);
+        out.println("Chào mừng bạn đến với server!");
+        
+        clientSocket.close();
+        serverSocket.close();
+    }
+}
+            </code></pre>
+            <p>Đoạn mã trên tạo một server lắng nghe trên cổng 8080 và gửi một thông điệp chào mừng đến client khi kết nối được thiết lập.</p>
+
+            <h2>2. Lập trình mạng với WebSocket trong JavaScript</h2>
+            <p>Trong JavaScript, <code>WebSocket</code> là một công nghệ mạnh mẽ cho phép giao tiếp hai chiều giữa client (trình duyệt) và server trong thời gian thực. WebSocket thường được sử dụng trong các ứng dụng như chat hoặc cập nhật dữ liệu trực tiếp.</p>
+            <p>Dưới đây là một ví dụ về cách sử dụng WebSocket trong JavaScript:</p>
+            <pre><code>
+const socket = new WebSocket('ws://localhost:8080');
+
+socket.onopen = function(event) {
+    console.log('Kết nối WebSocket đã được thiết lập');
+    socket.send('Xin chào từ client!');
+};
+
+socket.onmessage = function(event) {
+    console.log('Tin nhắn từ server:', event.data);
+};
+
+socket.onclose = function(event) {
+    console.log('Kết nối WebSocket đã đóng');
+};
+            </code></pre>
+            <p>Đoạn mã này thiết lập một kết nối WebSocket với server và xử lý các sự kiện như mở kết nối, nhận tin nhắn, và đóng kết nối.</p>
+
+            <h2>3. So sánh Socket và WebSocket</h2>
+            <p>Mặc dù cả hai đều được sử dụng để giao tiếp mạng, <code>Socket</code> trong Java thường được dùng trong các ứng dụng cần kiểm soát chi tiết giao thức TCP/UDP, trong khi <code>WebSocket</code> trong JavaScript được tối ưu cho các ứng dụng web thời gian thực. WebSocket hoạt động trên giao thức HTTP/HTTPS, giúp dễ dàng tích hợp với các ứng dụng web hiện đại.</p>
+
+            <h2>4. Ứng dụng thực tế</h2>
+            <p>Lập trình mạng được ứng dụng rộng rãi trong nhiều lĩnh vực, từ phát triển ứng dụng chat, game trực tuyến, đến các hệ thống IoT (Internet of Things). Ví dụ, một ứng dụng chat sử dụng WebSocket có thể gửi tin nhắn tức thời, trong khi một ứng dụng IoT dùng socket trong Java để điều khiển thiết bị từ xa.</p>
+
+            <h2>5. Kết luận</h2>
+            <p>Lập trình mạng là một kỹ năng quan trọng cho các lập trình viên muốn xây dựng các ứng dụng phân tán và thời gian thực. Bằng cách sử dụng <code>Socket</code> trong Java hoặc <code>WebSocket</code> trong JavaScript, bạn có thể tạo ra các ứng dụng mạnh mẽ và hiệu quả. Hãy bắt đầu thử nghiệm với các ví dụ trên để làm quen với lập trình mạng!</p>
+
+          </div>
+        </div>
+      </section><!-- /Blog Post Section -->
+    </section><!-- /Blog Section -->
+
+    <!-- Portfolio Section -->
+    <section id="Dự Án Cá Nhân" class="portfolio section">
+      <div class="container section-title text-center" data-aos="fade-up">
+        <h2 class="text-3xl font-bold">Dự Án Cá Nhân</h2>
+        <p class="mt-2 text-gray-600">Các dự án tiêu biểu của tôi.</p>
+      </div>
+      <div class="container">
+        <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
+          <ul class="portfolio-filters isotope-filters flex justify-center space-x-4 mb-6" data-aos="fade-up" data-aos-delay="100">
+            <li data-filter="*" class="filter-active cursor-pointer px-3 py-1 rounded bg-gray-200">All</li>
+          </ul>
+          <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="200">
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-java">
+              <img src="assets/img/masonry-portfolio/masonry-portfolio-1.png" class="img-fluid rounded-lg shadow-md" alt="Simple Java App">
+              <div class="portfolio-info p-4 bg-white rounded-lg shadow-md mt-2">
+                <h4 class="text-xl font-semibold">Simple Java App</h4>
+                <p class="text-gray-600 mt-2">Một ứng dụng quản lý danh sách đơn giản sử dụng Java, hỗ trợ thêm, xóa và hiển thị danh sách.</p>
+                <div class="mt-3">
+                  <a href="java-app-demo.html" title="Demo Simple Java App" class="btn btn-primary mr-2">Xem Demo</a>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-js">
+              <img src="assets/img/masonry-portfolio/masonry-portfolio-2.png" class="img-fluid rounded-lg shadow-md" alt="JS Calculator">
+              <div class="portfolio-info p-4 bg-white rounded-lg shadow-md mt-2">
+                <h4 class="text-xl font-semibold">JS Calculator</h4>
+                <p class="text-gray-600 mt-2">Một máy tính cơ bản được xây dựng bằng JavaScript với các phép tính cộng, trừ, nhân, chia.</p>
+                <div class="mt-3">
+                  <a href="js-calculator-demo.html" title="Demo JS Calculator" class="btn btn-primary mr-2">Xem Demo</a>
+                </div>
+              </div>
+            </div>
+            <!-- Project Java mini 2 -->
+<div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-java">
+  <img src="assets/img/masonry-portfolio/masonry-portfolio-3.png" class="img-fluid rounded-lg shadow-md" alt="Mini To-Do App">
+  <div class="portfolio-info p-4 bg-white rounded-lg shadow-md mt-2">
+    <h4 class="text-xl font-semibold">Mini To-Do App</h4>
+    <p class="text-gray-600 mt-2">Ứng dụng quản lý công việc nhỏ bằng Java Swing, thêm/xóa/cập nhật danh sách.</p>
+    <div class="mt-3">
+      <a href="/thuan/mini-todo-app-demo.html" title="Demo Mini To-Do App" class="btn btn-primary mr-2">Xem Demo</a>
+    </div>
+  </div>
+</div>
+
+<!-- Project Java mini 3 -->
+<div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-java">
+  <img src="assets/img/masonry-portfolio/masonry-portfolio-4.png" class="img-fluid rounded-lg shadow-md" alt="Text-based Game">
+  <div class="portfolio-info p-4 bg-white rounded-lg shadow-md mt-2">
+    <h4 class="text-xl font-semibold">Text-based Game</h4>
+    <p class="text-gray-600 mt-2">Trò chơi console Java đơn giản: đoán số hoặc RPG nhỏ, chạy trên terminal.</p>
+    <div class="mt-3">
+      <a href="text-game-demo.html" title="Demo Text-based Game" class="btn btn-primary mr-2">Xem Demo</a>
+    </div>
+  </div>
+</div>
+
+<!-- Project JavaScript mini 2 -->
+<div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-js">
+  <img src="assets/img/masonry-portfolio/masonry-portfolio-5.png" class="img-fluid rounded-lg shadow-md" alt="To-Do Web App">
+  <div class="portfolio-info p-4 bg-white rounded-lg shadow-md mt-2">
+    <h4 class="text-xl font-semibold">To-Do Web App</h4>
+    <p class="text-gray-600 mt-2">Quản lý công việc trực tiếp trên trình duyệt với HTML, CSS và JavaScript, lưu trữ localStorage.</p>
+    <div class="mt-3">
+      <a href="todo-web-demo.html" title="Demo To-Do Web App" class="btn btn-primary mr-2">Xem Demo</a>
+    </div>
+  </div>
+</div>
+
+<!-- Project JavaScript mini 3 -->
+<div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-js">
+  <img src="assets/img/masonry-portfolio/masonry-portfolio-6.png" class="img-fluid rounded-lg shadow-md" alt="Memory Game">
+  <div class="portfolio-info p-4 bg-white rounded-lg shadow-md mt-2">
+    <h4 class="text-xl font-semibold">Memory Game</h4>
+    <p class="text-gray-600 mt-2">Trò chơi ghép thẻ bằng JavaScript và CSS, chạy trực tiếp trên web.</p>
+    <div class="mt-3">
+      <a href="memory-game-demo.html" title="Demo Memory Game" class="btn btn-primary mr-2">Xem Demo</a>
+    </div>
+  </div>
+</div>
+
+<!-- Project JavaScript mini 4 -->
+<div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-js">
+  <img src="assets/img/masonry-portfolio/masonry-portfolio-7.png" class="img-fluid rounded-lg shadow-md" alt="Weather App">
+  <div class="portfolio-info p-4 bg-white rounded-lg shadow-md mt-2">
+    <h4 class="text-xl font-semibold">Weather App</h4>
+    <p class="text-gray-600 mt-2">Ứng dụng hiển thị thời tiết theo API (OpenWeatherMap), chạy trực tiếp trên trình duyệt.</p>
+    <div class="mt-3">
+      <a href="weather-app-demo.html" title="Demo Weather App" class="btn btn-primary mr-2">Xem Demo</a>
+    </div>
+  </div>
+</div>
+
+<!-- Project JavaScript mini 5
+<div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-js">
+  <img src="assets/img/masonry-portfolio/masonry-portfolio-8.png" class="img-fluid rounded-lg shadow-md" alt="JS Quiz App">
+  <div class="portfolio-info p-4 bg-white rounded-lg shadow-md mt-2">
+    <h4 class="text-xl font-semibold">JS Quiz App</h4>
+    <p class="text-gray-600 mt-2">Ứng dụng quiz trắc nghiệm nhỏ bằng JavaScript, HTML, CSS, lưu kết quả trực tiếp trên trình duyệt.</p>
+    <div class="mt-3">
+      <a href="js-quiz-demo.html" title="Demo JS Quiz App" class="btn btn-primary mr-2">Xem Demo</a>
+    </div>
+  </div>
+</div> -->
+<!-- Project LangChaiXua -->
+<div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-js">
+  <div class="card shadow-sm border-0 rounded-lg overflow-hidden">
+    <img src="assets/img/masonry-portfolio/langchaixua-cover.png" 
+         class="img-fluid" 
+         alt="Lang Chài Xưa Website">
+    <div class="portfolio-info p-4 bg-white">
+      <h4 class="text-xl font-semibold mb-2">LangChaiXua.vn</h4>
+      <p class="text-gray-600">
+        Website giới thiệu ẩm thực truyền thống Việt Nam – thiết kế chuẩn SEO, tốc độ tải nhanh và tương thích đa nền tảng.
+      </p>
+      <div class="mt-3">
+        <a href="https://langchaixua.vn/" 
+           target="_blank" 
+           title="Truy cập LangChaiXua.vn" 
+           class="btn btn-primary px-3 py-1 rounded-lg shadow">Xem Website</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Project HoanHaoTravel -->
+<div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-js">
+  <div class="card shadow-sm border-0 rounded-lg overflow-hidden">
+    <img src="assets/img/masonry-portfolio/hoanhaotravel-cover.png" 
+         class="img-fluid" 
+         alt="Hoan Hao Travel Website">
+    <div class="portfolio-info p-4 bg-white">
+      <h4 class="text-xl font-semibold mb-2">HoanHaoTravel.vn</h4>
+      <p class="text-gray-600">
+        Website du lịch Hoàn Hảo Travel – cung cấp tour, vé máy bay, khách sạn, thiết kế hiện đại, tối ưu trải nghiệm người dùng.
+      </p>
+      <div class="mt-3">
+        <a href="https://hoanhaotravel.vn/" 
+           target="_blank" 
+           title="Truy cập HoanHaoTravel.vn" 
+           class="btn btn-primary px-3 py-1 rounded-lg shadow">Xem Website</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+          </div>
+        </div>
+      </div>
+      
+    </section><!-- /Portfolio Section -->
+
+  </main>
+
+  <footer id="footer" class="footer position-relative light-background">
+    <div class="container">
+      <h3 class="sitename">Lê Văn Thuận</h3>
+      <p>Chia sẻ kiến thức và phát triển cộng đồng công nghệ.</p>
+      <div class="social-links d-flex justify-content-center">
+        <a href="https://www.facebook.com/Thuandzai.info"><i class="bi bi-facebook"></i></a>
+      </div>
+      <div class="container">
+        <div class="copyright">
+          <span>Copyright</span> <strong class="px-1 sitename">Lê Văn Thuận</strong> <span>All Rights Reserved</span>
+        </div>
+        <div class="credits">
+          Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a> Distribuited by <a href="https://themewagon.com">ThemeWagon</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+  <div id="preloader"></div>
+
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/typed.js/typed.umd.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const swiper = new Swiper('.blog-swiper', {
+        loop: true,
+        speed: 600,
+        autoplay: {
+          delay: 3000,
+        },
+        slidesPerView: 3,
+        spaceBetween: 20,
+        breakpoints: {
+          320: { slidesPerView: 1 },
+          640: { slidesPerView: 2 },
+          1024: { slidesPerView: 3 },
+        },
+      });
+    });
+  </script>
+</body>
+</html>

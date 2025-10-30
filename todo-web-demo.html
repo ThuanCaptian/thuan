@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>To-Do Web App</title>
+<style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #f4f4f9;
+    display: flex;
+    justify-content: center;
+    padding: 50px 10px;
+    margin: 0;
+  }
+
+  .todo-container {
+    background: #fff;
+    padding: 30px 25px;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+  }
+
+  h2 {
+    margin-bottom: 20px;
+    color: #333;
+  }
+
+  .input-group {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+  }
+
+  #taskInput {
+    flex: 1;
+    padding: 10px 15px;
+    font-size: 16px;
+    border-radius: 8px 0 0 8px;
+    border: 1px solid #ccc;
+    outline: none;
+  }
+
+  #addBtn {
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 0 8px 8px 0;
+    cursor: pointer;
+    background: linear-gradient(to right, #6a11cb, #2575fc);
+    color: #fff;
+    transition: transform 0.2s;
+  }
+
+  #addBtn:hover {
+    transform: scale(1.05);
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  li {
+    background: #e0e0e0;
+    margin: 8px 0;
+    padding: 12px 15px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.3s;
+  }
+
+  li:hover {
+    background: #c5c5c5;
+  }
+
+  .delete-btn {
+    background: #ff4b2b;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  .delete-btn:hover {
+    transform: scale(1.1);
+  }
+</style>
+</head>
+<body>
+  <div class="todo-container">
+    <h2>To-Do Web App</h2>
+    <div class="input-group">
+      <input id="taskInput" placeholder="Nhập công việc">
+      <button id="addBtn">Thêm</button>
+    </div>
+    <ul id="taskList"></ul>
+  </div>
+
+<script>
+const taskList = document.getElementById("taskList");
+const addBtn = document.getElementById("addBtn");
+const taskInput = document.getElementById("taskInput");
+
+function addTask() {
+  const taskText = taskInput.value.trim();
+  if(taskText === "") return;
+
+  const li = document.createElement("li");
+  li.textContent = taskText;
+
+  // Tạo nút xóa
+  const deleteBtn = document.createElement("button");
+  deleteBtn.textContent = "Xóa";
+  deleteBtn.className = "delete-btn";
+  deleteBtn.onclick = () => li.remove();
+
+  li.appendChild(deleteBtn);
+  taskList.appendChild(li);
+  taskInput.value = "";
+  taskInput.focus();
+}
+
+addBtn.addEventListener("click", addTask);
+
+// Cho phép Enter thêm task
+taskInput.addEventListener("keypress", function(e){
+  if(e.key === "Enter") addTask();
+});
+</script>
+</body>
+</html>

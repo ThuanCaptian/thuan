@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Mini Number Guess Game</title>
+<style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #ff9966, #ff5e62);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    color: #333;
+  }
+  .game-container {
+    background: #fff;
+    padding: 30px 25px;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    width: 400px;
+    text-align: center;
+  }
+  h2 {
+    margin-bottom: 20px;
+    color: #333;
+  }
+  input[type=number] {
+    padding: 10px;
+    font-size: 16px;
+    width: 120px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    margin-right: 10px;
+  }
+  button {
+    padding: 10px 18px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: linear-gradient(to right, #6a11cb, #2575fc);
+    color: #fff;
+    transition: all 0.3s ease;
+  }
+  button:hover {
+    transform: scale(1.05);
+  }
+  #message {
+    margin-top: 20px;
+    font-size: 18px;
+    min-height: 30px;
+  }
+  #score {
+    margin-top: 15px;
+    font-size: 16px;
+    color: #4CAF50;
+  }
+  #restart {
+    margin-top: 20px;
+    display: none;
+    background: linear-gradient(to right, #ff416c, #ff4b2b);
+  }
+</style>
+</head>
+<body>
+<div class="game-container">
+  <h2>Mini Number Guess Game</h2>
+  <p>Nhập số từ 1 đến 100:</p>
+  <input type="number" id="guessInput" min="1" max="100">
+  <button onclick="checkGuess()">Đoán</button>
+  <div id="message"></div>
+  <div id="score"></div>
+  <button id="restart" onclick="restartGame()">Chơi lại</button>
+</div>
+
+<script>
+let secretNumber = Math.floor(Math.random() * 100) + 1;
+let attempts = 0;
+
+function checkGuess() {
+  const input = document.getElementById('guessInput');
+  const guess = Number(input.value);
+  const message = document.getElementById('message');
+  attempts++;
+
+  if(guess < 1 || guess > 100 || isNaN(guess)) {
+    message.textContent = "Vui lòng nhập số từ 1 đến 100!";
+    message.style.color = "#f44336";
+    return;
+  }
+
+  if(guess === secretNumber) {
+    message.textContent = `🎉 Chúc mừng! Bạn đoán đúng sau ${attempts} lần.`;
+    message.style.color = "#4CAF50";
+    document.getElementById('restart').style.display = 'inline-block';
+  } else if(guess < secretNumber) {
+    message.textContent = "🔼 Số bạn đoán nhỏ hơn. Thử số lớn hơn!";
+    message.style.color = "#ff9800";
+  } else {
+    message.textContent = "🔽 Số bạn đoán lớn hơn. Thử số nhỏ hơn!";
+    message.style.color = "#ff9800";
+  }
+
+  input.value = '';
+  input.focus();
+}
+
+function restartGame() {
+  secretNumber = Math.floor(Math.random() * 100) + 1;
+  attempts = 0;
+  document.getElementById('message').textContent = '';
+  document.getElementById('score').textContent = '';
+  document.getElementById('restart').style.display = 'none';
+}
+</script>
+</body>
+</html>
+    

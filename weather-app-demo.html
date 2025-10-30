@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Weather App - VN Demo</title>
+<style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to right, #6dd5ed, #2193b0);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+
+  .weather-container {
+    background: #fff;
+    padding: 30px 25px;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+  }
+
+  h2 {
+    margin-bottom: 20px;
+    color: #333;
+  }
+
+  input {
+    width: calc(100% - 80px);
+    padding: 10px 12px;
+    border-radius: 8px 0 0 8px;
+    border: 1px solid #ccc;
+    outline: none;
+    font-size: 16px;
+  }
+
+  button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 0 8px 8px 0;
+    background: linear-gradient(to right, #ff512f, #dd2476);
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+
+  button:hover {
+    transform: scale(1.05);
+  }
+
+  #result {
+    margin-top: 20px;
+    font-size: 18px;
+    color: #333;
+  }
+
+  .weather-icon {
+    display: block;
+    margin: 10px auto;
+    width: 80px;
+    height: 80px;
+  }
+</style>
+</head>
+<body>
+
+<div class="weather-container">
+  <h2>Weather App - VN Demo</h2>
+  <div>
+    <input id="city" placeholder="Tên thành phố">
+    <button onclick="getWeather()">Xem</button>
+  </div>
+  <p id="result"></p>
+  <img id="icon" class="weather-icon" src="" alt="" style="display:none;">
+</div>
+
+<script>
+const fakeDataVN = {
+  "Hà Nội": { desc: "Trời quang", temp: 30, icon: "01d" },
+  "Hồ Chí Minh": { desc: "Mưa rào", temp: 32, icon: "09d" },
+  "Đà Nẵng": { desc: "Có mây", temp: 28, icon: "02d" },
+  "Hải Phòng": { desc: "Trời nắng", temp: 29, icon: "01d" },
+  "Cần Thơ": { desc: "Mưa nhẹ", temp: 31, icon: "10d" }
+};
+
+async function getWeather() {
+  const city = document.getElementById('city').value.trim();
+  const result = document.getElementById('result');
+  const icon = document.getElementById('icon');
+  icon.style.display = 'none';
+  result.textContent = '';
+
+  if(!city) return;
+
+  if(fakeDataVN[city]) {
+    const data = fakeDataVN[city];
+    result.textContent = `Thời tiết tại ${city}: ${data.desc}, ${data.temp}°C`;
+    icon.src = `https://openweathermap.org/img/wn/${data.icon}@2x.png`;
+    icon.style.display = 'block';
+  } else {
+    result.textContent = 'Không có dữ liệu cho thành phố này';
+  }
+}
+</script>
+
+</body>
+</html>

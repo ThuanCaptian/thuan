@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Các cấu trúc điều khiển trong Java - Thuận Blog</title>
+  <meta content="Tìm hiểu chi tiết về if-else, switch, vòng lặp và các câu lệnh điều khiển trong Java." name="description">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); line-height: 1.7; }
+    header { background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(10px); padding: 2rem 0; animation: fadeIn 1s ease-in; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    h1 { font-family: 'Poppins', sans-serif; font-size: 2.5rem; font-weight: 700; color: #00b4d8; text-shadow: 2px 2px 10px rgba(0,180,216,0.3); }
+    main { max-width: 900px; margin: 2rem auto; padding: 2.5rem; background: #fff; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); animation: slideUp 1s ease-out; }
+    @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    pre { background: #2d2d2d; color: #f8f8f2; padding: 1rem; border-radius: 8px; overflow-x: auto; font-size: 0.95rem; }
+    .btn-primary { background-color: #00b4d8; border: none; padding: 0.75rem 1.5rem; border-radius: 25px; transition: transform 0.3s, background-color 0.3s; }
+    .btn-primary:hover { background-color: #0096c7; transform: scale(1.05); }
+    footer { background: #1a202c; padding: 1.5rem 0; color: #fff; margin-top: 2rem; }
+  </style>
+</head>
+<body>
+  <header class="text-center">
+    <h1>Các cấu trúc điều khiển trong Java</h1>
+    <p class="text-white mt-2">Đăng ngày: 09:10 AM, 10/10/2025</p>
+  </header>
+  <main>
+    <article>
+      <p class="text-lg">Trong lập trình Java, <strong>cấu trúc điều khiển</strong> giúp xác định cách chương trình ra quyết định, lặp lại các thao tác hoặc dừng đúng lúc. Chúng là xương sống của mọi logic chương trình, giúp Java trở nên mạnh mẽ và linh hoạt.</p>
+
+      <h2 class="text-2xl font-semibold mt-8 text-blue-600">1. Cấu trúc rẽ nhánh</h2>
+      <p class="mt-3">Dùng để điều khiển luồng chương trình dựa trên các điều kiện cụ thể. Java cung cấp hai dạng chính: <strong>if-else</strong> và <strong>switch</strong>.</p>
+
+      <h3 class="text-xl font-semibold mt-4">Ví dụ với if-else:</h3>
+      <pre>
+int age = 20;
+if (age >= 18) {
+    System.out.println("Bạn đã đủ tuổi trưởng thành.");
+} else {
+    System.out.println("Bạn chưa đủ tuổi.");
+}
+      </pre>
+      <p class="mt-3">Câu lệnh trên giúp chương trình tự động chọn khối lệnh phù hợp tùy theo điều kiện <code>age >= 18</code>.</p>
+
+      <h3 class="text-xl font-semibold mt-6">Ví dụ với switch-case:</h3>
+      <pre>
+int day = 3;
+switch (day) {
+    case 1:
+        System.out.println("Thứ Hai");
+        break;
+    case 2:
+        System.out.println("Thứ Ba");
+        break;
+    case 3:
+        System.out.println("Thứ Tư");
+        break;
+    default:
+        System.out.println("Không xác định");
+}
+      </pre>
+      <p class="mt-3">Lệnh <code>switch</code> thường dùng khi có nhiều điều kiện cố định. Lưu ý rằng mỗi <code>case</code> nên kết thúc bằng <code>break</code> để tránh lỗi “fall-through”.</p>
+
+      <h2 class="text-2xl font-semibold mt-8 text-blue-600">2. Cấu trúc lặp</h2>
+      <p class="mt-3">Dùng để lặp lại một đoạn mã nhiều lần. Java hỗ trợ ba dạng vòng lặp chính: <strong>for</strong>, <strong>while</strong>, và <strong>do-while</strong>.</p>
+
+      <h3 class="text-xl font-semibold mt-4">Vòng lặp for:</h3>
+      <pre>
+for (int i = 1; i <= 5; i++) {
+    System.out.println("Lần lặp thứ " + i);
+}
+      </pre>
+      <p class="mt-3">Cấu trúc vòng <code>for</code> gồm ba phần: khởi tạo biến, điều kiện kiểm tra, và biểu thức cập nhật sau mỗi lần lặp.</p>
+
+      <h3 class="text-xl font-semibold mt-6">Vòng lặp while:</h3>
+      <pre>
+int count = 1;
+while (count <= 5) {
+    System.out.println("Đếm: " + count);
+    count++;
+}
+      </pre>
+      <p class="mt-3">Vòng <code>while</code> kiểm tra điều kiện trước khi thực thi, phù hợp cho các trường hợp không biết trước số lần lặp.</p>
+
+      <h3 class="text-xl font-semibold mt-6">Vòng lặp do-while:</h3>
+      <pre>
+int number = 1;
+do {
+    System.out.println("Giá trị: " + number);
+    number++;
+} while (number <= 3);
+      </pre>
+      <p class="mt-3">Khác với <code>while</code>, vòng <code>do-while</code> luôn thực thi ít nhất một lần, kể cả khi điều kiện sai ngay từ đầu.</p>
+
+      <h2 class="text-2xl font-semibold mt-8 text-blue-600">3. Cấu trúc nhảy</h2>
+      <p class="mt-3">Nhóm cấu trúc này điều khiển luồng chương trình bằng cách nhảy đến vị trí khác hoặc thoát ra khỏi vòng lặp.</p>
+
+      <ul class="list-disc pl-6 mt-3">
+        <li><strong>break</strong> — Dừng vòng lặp hoặc thoát khỏi switch.</li>
+        <li><strong>continue</strong> — Bỏ qua phần còn lại của vòng lặp hiện tại và sang lần lặp tiếp theo.</li>
+        <li><strong>return</strong> — Thoát khỏi phương thức, có thể trả về giá trị.</li>
+      </ul>
+
+      <h3 class="text-xl font-semibold mt-6">Ví dụ:</h3>
+      <pre>
+for (int i = 1; i <= 5; i++) {
+    if (i == 3) continue; // Bỏ qua giá trị 3
+    if (i == 5) break;    // Dừng vòng lặp tại 5
+    System.out.println("Giá trị: " + i);
+}
+      </pre>
+      <p class="mt-3">Kết quả sẽ in: 1, 2, 4. Khi đến 3, lệnh <code>continue</code> bỏ qua, và khi đến 5, <code>break</code> dừng vòng lặp.</p>
+
+      <h2 class="text-2xl font-semibold mt-8 text-blue-600">4. Tổng kết</h2>
+      <p class="mt-3">Nắm vững các cấu trúc điều khiển là nền tảng để viết chương trình Java hiệu quả, có khả năng xử lý điều kiện và vòng lặp phức tạp. Đây là bước đệm quan trọng trước khi bạn học về lập trình hướng đối tượng, mảng, và xử lý ngoại lệ trong Java.</p>
+
+      <div class="mt-8 text-center">
+        <a href="index.html#blog" class="btn btn-primary inline-block">Quay lại Blog</a>
+      </div>
+    </article>
+  </main>
+  <footer class="text-center">
+    <p>&copy; 2025 Lê Văn Thuận. All Rights Reserved.</p>
+  </footer>
+</body>
+</html>

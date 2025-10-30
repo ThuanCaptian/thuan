@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Làm việc với DOM trong JavaScript - Thuận Blog</title>
+<meta name="description" content="Tìm hiểu DOM, cách truy cập, chỉnh sửa phần tử HTML, xử lý sự kiện và thao tác tạo/xóa node bằng JavaScript.">
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-tr from-gray-100 to-blue-50 font-inter">
+<header class="bg-black text-white text-center py-6">
+  <h1 class="text-3xl text-blue-400 font-bold">Làm việc với DOM trong JavaScript</h1>
+  <p>Đăng ngày: 10:45 AM, 10/10/2025</p>
+</header>
+
+<main class="max-w-3xl mx-auto bg-white mt-6 p-6 rounded-xl shadow-lg">
+<article>
+  <p>DOM (Document Object Model) là mô hình đối tượng tài liệu, giúp JavaScript có thể truy cập, thay đổi hoặc thêm bớt nội dung trong trang HTML. Nhờ DOM, ta có thể biến một trang web tĩnh thành trang web tương tác và động.</p>
+
+  <h2 class="text-2xl font-bold mt-6 text-blue-600">1. Cấu trúc của DOM</h2>
+  <p>Mỗi trang HTML khi tải vào trình duyệt sẽ được chuyển thành một cấu trúc dạng cây (tree structure). Mỗi thẻ HTML tương ứng với một nút (node) trong cây, và ta có thể truy cập hoặc chỉnh sửa nó bằng JavaScript.</p>
+
+  <pre class="bg-gray-900 text-green-200 p-4 rounded-md overflow-x-auto mt-4">
+&lt;html&gt;
+  &lt;body&gt;
+    &lt;h1 id="title"&gt;Xin chào&lt;/h1&gt;
+    &lt;p class="intro"&gt;Đây là đoạn giới thiệu.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+  </pre>
+
+  <p>Với ví dụ trên, DOM sẽ coi <code>&lt;h1&gt;</code> là một node con của <code>&lt;body&gt;</code>, và ta có thể thao tác nó dễ dàng bằng JavaScript.</p>
+
+  <h2 class="text-2xl font-bold mt-6 text-blue-600">2. Truy cập phần tử DOM</h2>
+  <p>Có nhiều cách để truy cập phần tử HTML thông qua DOM:</p>
+
+  <ul class="list-disc pl-6 mt-3">
+    <li><code>getElementById()</code> – truy cập bằng ID.</li>
+    <li><code>getElementsByClassName()</code> – truy cập theo class.</li>
+    <li><code>getElementsByTagName()</code> – truy cập theo tên thẻ.</li>
+    <li><code>querySelector()</code> – chọn phần tử đầu tiên phù hợp với CSS selector.</li>
+    <li><code>querySelectorAll()</code> – chọn tất cả phần tử phù hợp với selector.</li>
+  </ul>
+
+  <h3 class="text-xl font-semibold mt-6">Ví dụ truy cập và thay đổi nội dung:</h3>
+  <pre class="bg-gray-900 text-green-200 p-4 rounded-md overflow-x-auto">
+document.getElementById("title").innerText = "Xin chào từ JavaScript!";
+  </pre>
+
+  <p>Đoạn mã trên sẽ thay đổi nội dung của phần tử có ID là <code>title</code>.</p>
+
+  <h2 class="text-2xl font-bold mt-6 text-blue-600">3. Tạo và xóa phần tử DOM</h2>
+  <p>Bạn có thể thêm hoặc xóa phần tử HTML trực tiếp từ JavaScript, giúp giao diện linh hoạt hơn.</p>
+
+  <pre class="bg-gray-900 text-green-200 p-4 rounded-md overflow-x-auto">
+let newItem = document.createElement("li");
+newItem.innerText = "Mục mới";
+document.getElementById("list").appendChild(newItem);
+
+// Xóa phần tử
+document.getElementById("list").removeChild(newItem);
+  </pre>
+
+  <p>Đoạn mã trên tạo ra một phần tử <code>&lt;li&gt;</code> mới, thêm vào danh sách, sau đó xóa nó.</p>
+
+  <h2 class="text-2xl font-bold mt-6 text-blue-600">4. Xử lý sự kiện DOM</h2>
+  <p>Sự kiện (events) là cách DOM phản ứng với hành động của người dùng, như click, nhập liệu, hoặc rê chuột.</p>
+
+  <pre class="bg-gray-900 text-green-200 p-4 rounded-md overflow-x-auto">
+document.getElementById("btn").addEventListener("click", function() {
+    alert("Bạn vừa nhấn nút!");
+});
+  </pre>
+
+  <p>Khi người dùng click vào nút có id <code>btn</code>, trình duyệt sẽ hiển thị thông báo.</p>
+
+  <h2 class="text-2xl font-bold mt-6 text-blue-600">5. Ứng dụng thực tế</h2>
+  <p>Nhờ DOM, bạn có thể:</p>
+  <ul class="list-disc pl-6 mt-3">
+    <li>Tạo giao diện động (thêm sản phẩm, thay đổi giá, hiển thị thông báo,...)</li>
+    <li>Xây dựng form tương tác (kiểm tra dữ liệu nhập trước khi gửi)</li>
+    <li>Tạo hiệu ứng hoặc cập nhật nội dung theo thời gian thực</li>
+  </ul>
+
+  <p class="mt-4">DOM là nền tảng cho hầu hết các thư viện và framework hiện đại như React, Vue hay Angular. Vì vậy, nắm vững DOM là bước khởi đầu cực kỳ quan trọng với bất kỳ lập trình viên web nào.</p>
+
+  <a href="index.html#blog" class="inline-block mt-6 px-6 py-3 rounded-full bg-blue-500 text-white hover:bg-blue-600 transition">Quay lại Blog</a>
+</article>
+</main>
+
+<footer class="bg-gray-900 text-white text-center py-4 mt-8">
+  &copy; 2025 Lê Văn Thuận. All Rights Reserved.
+</footer>
+</body>
+</html>
